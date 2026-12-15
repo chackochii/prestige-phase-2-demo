@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@import "./styles/app.css";
+@import "./styles/flow.css";
+
+/*
+ * Prestige design tokens. Runtime values live on :root (used by the component
+ * layer in src/styles/app.css); @theme inline exposes them to Tailwind utilities
+ * (bg-brand, text-muted, ...). Keep in sync with src/themes/index.js.
+ */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-hint: var(--hint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-neutral-bg: var(--neutral-bg);
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 22px;
+  --radius-panel: 12px;
+}
+
+@layer base {
+  :root {
+    /* Navy and teal (UAT, Oct 2026): navy carries the structure, teal is the
+       action colour, gold is for highlights only and never body text.
+       Text is black (UAT): the secondary shades are near-black, kept just
+       apart from --ink so labels and their values still read as two things.
+       --hint stays grey on purpose — placeholders and hover borders, which
+       must never pass for an answer. */
+    --ink: #000000;
+    --ink-soft: #171717;
+    --muted: #2e2e2e;
+    --hint: #6b7b90;
+    --line: #dde3ea;
+    --line-strong: #c8d1dc;
+    --paper: #f5f7fa;
+    --paper-2: #eef2f7;
+    --surface: #ffffff;
+    --surface-2: #eef2f7;
+    --navy: #0f1f3d;
+    --navy-2: #0b1830;
+    --brand: #0f766e;
+    --brand-2: #0b5e58;
+    --on-brand: #ffffff;
+    --brand-glow: rgba(15, 118, 110, 0.28);
+    --accent: #b8860b;
+    --accent-soft: #f6efdc;
+    --success: #15803d;
+    --success-bg: #e7f6ec;
+    --warning: #b45309;
+    --warning-bg: #fdf1de;
+    --danger: #b91c1c;
+    --danger-bg: #fbe8e8;
+    --info: #1d4ed8;
+    --info-bg: #e8eefc;
+    --neutral-bg: #eef2f7;
+    --sidebar-bg: #0f1f3d;
+    --hero-gradient: linear-gradient(135deg, #0b1b3a 0%, #12305c 55%, #0f4c5c 100%);
+
+    --accent-ink: #8a6508;
+    --topbar-bg: #f5f7fae6;
+    --landing-nav-bg: #ffffffbf;
+    --landing-logo: url("/brand/prestige-logo-light.png");
+
+    --shadow: 0 1px 2px rgba(15, 27, 45, 0.05), 0 8px 24px rgba(15, 27, 45, 0.07);
+    --shadow-lift: 0 4px 10px rgba(15, 27, 45, 0.07), 0 20px 40px rgba(15, 27, 45, 0.14);
+    --radius: 22px;
+    --radius-sm: 12px;
+    --sidebar: 248px;
+    --top: 64px;
+    /* Horizontal page gutter and the widest the content column grows. Both
+       step up with the viewport in src/styles/app.css (responsive section). */
+    --gutter: 36px;
+    --content-max: 1280px;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --fast: 0.14s var(--ease);
+    --med: 0.22s var(--ease);
+
+    /* Every UI text size is written as calc(<size>px * var(--text-scale)), so
+       the whole app's text grows or shrinks from here. Display headings of
+       24px and up are left as they are. */
+    --text-scale: 1.22;
+  }
+
+  /*
+   * Dark theme. An explicit choice stamps data-theme="dark" / "light" on <html>
+   * (see hooks/useTheme.js and the inline script in index.html); with no
+   * choice the system preference applies. Only the tokens change.
+   */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --ink: #ffffff;
+    --ink-soft: #e6ebf2;
+    --muted: #cdd5e0;
+    --hint: #7f8ea4;
+    --line: #26344f;
+    --line-strong: #34445f;
+    --paper: #0b1220;
+    --paper-2: #0f1829;
+    --surface: #131c2e;
+    --surface-2: #1b2740;
+    --navy: #0a1426;
+    --navy-2: #071022;
+    /* Teal stays visible on dark; the text on it is navy, not white. */
+    --brand: #2dd4bf;
+    --brand-2: #5eead4;
+    --on-brand: #0b1220;
+    --brand-glow: rgba(45, 212, 191, 0.25);
+    --accent: #e5c158;
+    --accent-soft: #2d2610;
+    --success: #4ade80;
+    --success-bg: #0f2e1c;
+    --warning: #fbbf24;
+    --warning-bg: #33260a;
+    --danger: #f87171;
+    --danger-bg: #3a1717;
+    --info: #60a5fa;
+    --info-bg: #10203d;
+    --neutral-bg: #1b2740;
+    --sidebar-bg: #0a1426;
+    --accent-ink: #e5c158;
+    --topbar-bg: #0b1220e6;
+    --landing-nav-bg: #0b1220bf;
+    --landing-logo: url("/brand/prestige-logo-wide.png");
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lift: 0 4px 10px rgba(0, 0, 0, 0.35), 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --ink: #ffffff;
+      --ink-soft: #e6ebf2;
+      --muted: #cdd5e0;
+      --hint: #7f8ea4;
+      --line: #26344f;
+      --line-strong: #34445f;
+      --paper: #0b1220;
+      --paper-2: #0f1829;
+      --surface: #131c2e;
+      --surface-2: #1b2740;
+      --navy: #0a1426;
+      --navy-2: #071022;
+      /* Teal stays visible on dark; the text on it is navy, not white. */
+      --brand: #2dd4bf;
+      --brand-2: #5eead4;
+      --on-brand: #0b1220;
+      --brand-glow: rgba(45, 212, 191, 0.25);
+      --accent: #e5c158;
+      --accent-soft: #2d2610;
+      --success: #4ade80;
+      --success-bg: #0f2e1c;
+      --warning: #fbbf24;
+      --warning-bg: #33260a;
+      --danger: #f87171;
+      --danger-bg: #3a1717;
+      --info: #60a5fa;
+      --info-bg: #10203d;
+      --neutral-bg: #1b2740;
+      --sidebar-bg: #0a1426;
+      --accent-ink: #e5c158;
+      --topbar-bg: #0b1220e6;
+      --landing-nav-bg: #0b1220bf;
+      --landing-logo: url("/brand/prestige-logo-wide.png");
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+      --shadow-lift: 0 4px 10px rgba(0, 0, 0, 0.35), 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  /*
+   * Switching theme (hooks/useTheme.js animateThemeChange): a soft crossfade
+   * of the whole page. With View Transitions it is the browser's own
+   * crossfade of the two snapshots — its blending keeps the brightness even
+   * all the way through, so there is no dip halfway — given the app's easing
+   * and a calm 0.3s. Keep the 0.3s in step with SWITCH_MS in useTheme.js.
+   */
+  :root.theme-crossfade::view-transition-old(root),
+  :root.theme-crossfade::view-transition-new(root) {
+    animation-duration: 0.3s;
+    animation-timing-function: var(--ease);
+  }
+
+  /*
+   * Without View Transitions, every colour fades across for the length of the
+   * switch (the class is on <html> for ~300 ms only), overriding each
+   * component's own quicker transitions for that moment.
+   */
+  :root.theme-fading,
+  :root.theme-fading *,
+  :root.theme-fading *::before,
+  :root.theme-fading *::after {
+    transition:
+      background-color 0.3s var(--ease),
+      color 0.3s var(--ease),
+      border-color 0.3s var(--ease),
+      outline-color 0.3s var(--ease),
+      fill 0.3s var(--ease),
+      stroke 0.3s var(--ease),
+      box-shadow 0.3s var(--ease) !important;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-2);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
